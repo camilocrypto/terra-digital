@@ -1,0 +1,19 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Terruá · Membresía Stellar Testnet</title><link rel="stylesheet" href="../landing.css"><link rel="stylesheet" href="./membership.css"></head>
+<body><main class="passport">
+<a class="brand" href="../"><img src="../marca.svg" width="28" height="28" alt="">Terruá</a>
+<p class="eyebrow">Stellar Testnet · Red de prueba</p><h1>Tu membresía Terruá</h1>
+<p>Una por cuenta y no transferible. Actívala en Testnet o verifica una existente con su dirección pública. Aquí no se registran compras, visitas ni beneficios.</p>
+<noscript>Activa JavaScript para usar la membresía.</noscript>
+<section>
+<h2>Activar mi membresía</h2><p>Conecta Freighter en Testnet o crea una cuenta temporal de prueba. La cuenta temporal solo existe en esta pestaña; si cierras o recargas, podrás consultar su membresía con la dirección pública, pero no recuperar la cuenta.</p>
+<div class="actions"><button id="connect" disabled>Conectar Freighter</button><button id="temporary" disabled>Crear cuenta temporal</button><button id="activate" disabled>Activar mi membresía</button></div>
+<p id="account" aria-live="polite"></p></section>
+<section><h2>Ver mi membresía</h2>
+<form id="lookup"><label for="address">Dirección pública de Stellar</label><input id="address" required maxlength="56" autocomplete="off" spellcheck="false" placeholder="G…"><button id="view" disabled>Consultar en Testnet</button></form>
+</section>
+<p id="status" role="status" aria-live="polite">Cargando conexión a Testnet…</p>
+<section id="card" hidden><h2 id="number"></h2><p id="holder"></p><p id="ledger"></p>
+<a id="receipt" hidden target="_blank" rel="noopener noreferrer">Ver recibo de emisión en Stellar Expert</a></section>
+<p class="small"><a id="contract" target="_blank" rel="noopener noreferrer" hidden>Ver contrato en Stellar Expert</a> · <a href="../simulacion/">Ir a la simulación local</a></p>
+</main><script type="module" src="./membership.js"></script></body></html>

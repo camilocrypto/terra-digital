@@ -1,0 +1,45 @@
+<!doctype html><html lang="es"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#311923"><title>Terrua · Simulación Stellar</title>
+<meta name="description" content="Demo interactiva: valida una cata, desbloquea una experiencia en el viñedo y comprueba que solo se canjea una vez.">
+<link rel="icon" href="../marca.svg"><link rel="stylesheet" href="sim.css?v=experiencias7"><script type="module" src="sim.mjs?v=experiencias7"></script></head>
+<body><header class="wrap top"><a class="wordmark" href="../"><img src="../marca.svg" width="30" height="30" alt=""> Terrua</a><span class="mode">Simulación · Sin conexión a Stellar</span></header>
+<main><section class="wrap experience" aria-labelledby="title"><div class="story">
+<p class="overline">Club de experiencias de viñedo</p>
+<h1 id="title">Una visita.<br>Una nueva <em>invitación.</em></h1>
+<p class="lead">Explora el viñedo. Elige una actividad y prueba cómo la viña la valida para habilitar un beneficio de un solo uso.</p>
+<section class="vine-world" id="vine-world" aria-label="Viñedo interactivo">
+  <div class="world-header"><strong>Explora el viñedo</strong><button type="button" id="rotate" hidden>Girar vista</button><span id="map-mode">Mapa interactivo</span></div>
+  <div class="world-viewport" id="world-viewport"><img class="terrain-fallback" src="mapa-vina.svg?v=terroir7" width="650" height="430" alt="">
+  <div id="world-canvas" aria-hidden="true"></div>
+  <button class="world-pin" type="button" data-case="compra" data-pin style="--x:25%;--y:68%" aria-pressed="false">Tienda</button>
+  <button class="world-pin" type="button" data-case="cata" data-pin style="--x:72%;--y:58%" aria-pressed="true">Cata</button>
+  <button class="world-pin" type="button" data-case="visita" data-pin style="--x:22%;--y:34%" aria-pressed="false">Mirador</button>
+  <button class="world-pin" type="button" data-case="evento" data-pin style="--x:69%;--y:30%" aria-pressed="false">Vendimia</button>
+  <button class="world-pin" type="button" data-case="referido" data-pin style="--x:52%;--y:81%" aria-pressed="false">Recepción</button>
+  </div>
+  <div class="world-footer"><span>Selecciona una estación para probarla.</span><a href="#demo">Ir a la simulación</a></div>
+</section>
+</div>
+<div class="demo" id="demo" aria-labelledby="demo-title"><header class="demo-head"><div><p class="overline">Viñedo de ejemplo</p><h2 id="demo-title">Prueba el recorrido</h2></div><button class="link" type="button" id="reset">Reiniciar</button></header>
+<div class="case-picker" role="group" aria-label="Elige una actividad">
+<button type="button" data-case="compra" aria-pressed="false">Compra</button><button type="button" data-case="cata" aria-pressed="true">Cata</button><button type="button" data-case="visita" aria-pressed="false">Visita</button><button type="button" data-case="evento" aria-pressed="false">Evento</button><button type="button" data-case="referido" aria-pressed="false">Referido</button>
+</div><ol class="flow">
+<li class="step" id="host-step" data-state="active"><span class="num" aria-hidden="true">1</span><div class="step-main"><p class="overline">Viñedo</p><h3 id="case-title">Cata de vino</h3><p id="host-copy">El anfitrión confirma que el socio llegó a la cata.</p><button id="validate" class="cta" type="button">Simular validación</button></div></li>
+<li class="step" id="proof-step" data-state="wait"><span class="num" aria-hidden="true">2</span><div class="step-main"><p class="overline">Contrato de Stellar</p><h3 id="proof-title">Aún sin validar</h3><p id="proof-copy">La prueba aparecerá cuando el anfitrión confirme la asistencia.</p>
+<div class="contract-actions"><a class="receipt-link external-link" href="https://stellar.expert/explorer/testnet/tx/a98c1ba80c19caddabd1546b63255cf2e23027b44b5e0943d7744578de154f13" target="_blank" rel="noopener noreferrer">Ver transacción en Stellar Expert</a>
+<a id="proof" class="receipt-link" href="#tx-demo-001" hidden>Ver recibo simulado</a></div>
+<p class="external-note">Stellar Expert abre una TX real externa de Testnet, no la de este caso.</p></div></li>
+<li class="step result" id="benefit-step" data-state="wait"><span class="num" aria-hidden="true">3</span><div class="step-main"><p class="overline">Beneficio del socio</p><h3 id="benefit-title">Cata de barrica</h3><p id="benefit-copy">Bloqueada hasta validar la actividad.</p><button class="cta" id="redeem" type="button" disabled>Simular canje</button><button class="link retry" id="retry" type="button" hidden>Probar un segundo canje</button><a id="redeem-proof" class="receipt-link" href="#tx-demo-002" hidden>Ver recibo simulado del canje</a></div></li>
+</ol>
+<p class="feedback" id="feedback" role="status" aria-live="polite">Elige una experiencia o empieza por validar la cata.</p>
+<section id="transacciones" class="transactions" aria-labelledby="tx-title"><header><p class="overline">Explorador local</p><h3 id="tx-title">Transacciones simuladas</h3></header>
+<p class="tx-explain">Formato inspirado en Stellar · No enviadas a la red.</p>
+<p id="tx-empty">Aquí aparecerán los recibos de validación y canje.</p>
+<div id="tx-list"></div>
+</section>
+<noscript><p>Activa JavaScript para probar la simulación.</p></noscript>
+</div></section>
+<section class="why"><div class="wrap why-grid"><div><p class="overline">Por qué Stellar</p><h2>Que la invitación se pueda comprobar.</h2></div><div><p>En una implementación real, el contrato comprobaría qué viña emitió la validación y si el beneficio ya se usó. La viña verifica la compra, la visita o la asistencia fuera de la cadena; la red no puede observarlas por sí sola.</p><p>Esta demo reproduce esas reglas localmente. No requiere wallet, no cobra, no reserva experiencias ni escribe en Testnet o Mainnet.</p></div></div></section>
+</main><footer class="wrap bottom"><a class="wordmark" href="../">Terrua</a><span>Prototipo interactivo · Datos de ejemplo</span></footer>
+</body></html>

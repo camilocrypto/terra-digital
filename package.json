@@ -1,0 +1,24 @@
+{
+  "name": "terrua-testnet",
+  "version": "1.0.0",
+  "description": "Terruá: portada editorial, simulación y membresía verificable en Stellar Testnet.",
+  "scripts": {
+    "build": "esbuild src/browser.mjs --bundle --minify --format=esm --target=es2022 --legal-comments=linked --outfile=dist/membresia/membership.js",
+    "test": "node --test tests/*.test.mjs",
+    "test:testnet": "node scripts/testnet.mjs",
+    "test:testnet:ui": "node scripts/test-ui.mjs"
+  },
+  "type": "module",
+  "dependencies": {
+    "@stellar/freighter-api": "6.0.1",
+    "@stellar/stellar-sdk": "14.6.1"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "jsdom": "26.1.0"
+  },
+  "private": true,
+  "engines": {
+    "node": ">=22"
+  }
+}

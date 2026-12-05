@@ -1,0 +1,7 @@
+export const scenarios=Object.freeze({
+ compra:{label:'Compra',title:'Compra de vino',spot:'Tienda',proof:'Venta confirmada en caja',trigger:'La tienda reconoce una venta de ejemplo. No se paga ni se cobra nada en la demo.',event:'compra_validada',benefit:'Acceso anticipado a una edición limitada',id:'COMPRA',x:-2.8,z:1.95},
+ cata:{label:'Cata',title:'Cata de vino',spot:'Sala de cata',proof:'Asistencia confirmada por el anfitrión',trigger:'El anfitrión confirma que el socio llegó a la cata.',event:'cata_validada',benefit:'Cata de barrica',id:'CATA',x:2.6,z:.75},
+ visita:{label:'Visita',title:'Visita al viñedo',spot:'Mirador',proof:'Llegada confirmada por el guía',trigger:'El guía verifica que el socio recorrió el viñedo. Reservar por sí solo no basta.',event:'visita_validada',benefit:'Recorrido privado por la bodega',id:'VISITA',x:-3.4,z:-1.85},
+ evento:{label:'Evento',title:'Asistencia a un evento',spot:'Vendimia',proof:'Entrada utilizada y confirmada',trigger:'La organización valida el ingreso a una jornada de vendimia. Tener entrada no equivale a asistir.',event:'evento_validado',benefit:'Invitación a la próxima vendimia',id:'EVENTO',x:2.45,z:-1.83},
+ referido:{label:'Referido',title:'Primera visita de un invitado',spot:'Recepción',proof:'Primera asistencia confirmada por recepción',trigger:'La viña confirma que llegó un invitado nuevo. Compartir la invitación por sí solo no cuenta.',event:'referido_validado',benefit:'Cata para dos personas',id:'REFERIDO',x:.0,z:2.55}
+});

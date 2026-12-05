@@ -1,0 +1,47 @@
+{
+  "network": "Stellar Testnet",
+  "contract": "CBA2WESRCZCKEDEHLX2MF4HXR25UV4ANOMIH5UXREJ3PSKTJUEYTQ5X2",
+  "wasmHash": "0aa0f58789579b0d2d11c1e71eb9eb41cf4a28083ad31422d2b88e857c0daf20",
+  "issuer": "GC4QH6PNANTEGZZY6ZWD7TRUXHV3WGHDAT5LFZTSKM6LCRYVMBVPZLSO",
+  "upload": {
+    "hash": "d813ab03ff77d96719b996e20756be82d36e8289230f91c00cb5383383311511",
+    "ledger": 6097818
+  },
+  "deployment": {
+    "hash": "f14b37b5dd049401dbb0c9a632eb4258e0c5658a6358f3ea79e7eca4b91a5cfc",
+    "ledger": 6097822
+  },
+  "members": [
+    {
+      "account": "GCYUYEOO4GHJBSAOPFQ677QUG6QK7K2HDNBAT4I56U3W5SJ22ATBUY4N",
+      "id": 1,
+      "hash": "6a7a4ab376e2491046c75a414d7ddebaec31d479fddd8f493a51f24f2b69511d",
+      "ledger": 6097823
+    },
+    {
+      "account": "GAFNTGA5RZMPNWF63QX7LUJZXUOQCWWP6Y3TYWOILVOXOXUOPIDN6IPJ",
+      "id": 2,
+      "hash": "f7481e9a29c06e2267289f4fb550824ac8c77b898dee02635d68aa72f16b3149",
+      "ledger": 6097825
+    }
+  ],
+  "checks": {
+    "sameIdOnFreshRead": true,
+    "duplicateSimulationRejected": true,
+    "transferSimulationRejected": true,
+    "otherAccountWriteRejected": true
+  },
+  "checkedAt": "2026-12-05T23:19:34.802Z",
+  "ui": {
+    "account": "GAAAGTQXRJJ3OS2PNXR4ZACWK5W6BNI4NOIM3BYF7MEHDW6UJYT327UB",
+    "id": 3,
+    "hash": "ebcbb5c88f771902e35e10e31afc717031f81daa3721ef8244653600f82d2870",
+    "checks": {
+      "cancelledWithoutSubmission": true,
+      "temporaryAccountEnrolled": true,
+      "duplicatePreventedByLookup": true,
+      "sameIdOnFreshSession": true
+    },
+    "environment": "DOM automatizado; no extensión Freighter ni teléfono físico"
+  }
+}
