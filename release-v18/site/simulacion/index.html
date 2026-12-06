@@ -2,7 +2,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#fbf5eb"><title>Terrua · Simulación Stellar</title>
 <meta name="description" content="Demo interactiva: valida una cata, desbloquea una experiencia en el viñedo y comprueba que solo se canjea una vez.">
-<link rel="icon" href="../marca.svg"><link rel="stylesheet" href="../terrua-ui.css?v=editorial14"><link rel="stylesheet" href="sim.css?v=live18"><script type="module" src="sim.mjs?v=live18"></script></head>
+<link rel="icon" href="../marca.svg"><link rel="stylesheet" href="../terrua-ui.css?v=editorial14"><link rel="stylesheet" href="sim.css?v=live18"><script type="module" src="sim.mjs?v=live18-compra"></script></head>
 <body><a class="skip" href="#contenido">Ir al contenido</a><header class="wrap header sim-header"><a class="brand" href="../"><img src="../marca.svg" width="29" height="29" alt="">Terrua</a><span class="tag mode"><strong>Modo demo</strong><span>Local o Stellar Testnet</span></span></header>
 <main id="contenido">
 <section class="wrap experience" aria-labelledby="title">
@@ -51,6 +51,20 @@
           <a id="preview-contract" class="link" target="_blank" rel="noopener noreferrer">Ver contrato en Stellar Expert</a>
           <button type="button" id="preview-retry" class="link" hidden>Volver a simular</button>
         </div>
+      </section>
+      <section id="ejemplo-compra" class="contract-preview" aria-labelledby="ejemplo-compra-title" hidden>
+        <p class="eyebrow">Ejemplo confirmado · Stellar Testnet</p>
+        <h4 id="ejemplo-compra-title">De socio nuevo a compra registrada</h4>
+        <p>La misma cuenta de prueba hizo dos operaciones distintas: primero activó su membresía y luego registró una compra ficticia. La compra no crea una membresía por sí sola.</p>
+        <ol>
+          <li><strong>Alta en el club:</strong> membresía n.º 4 · ledger 6099278.</li>
+          <li><strong>Compra registrada:</strong> actividad 1 · ledger 6099281. El estado quedó en «registrada», sin canje.</li>
+        </ol>
+        <div class="expert-links">
+          <a class="link" href="https://stellar.expert/explorer/testnet/tx/d113c5e61ec87974b0af836d826bd7bd2339e02a4947956ba8e6b0a6a7aeb5b7" target="_blank" rel="noopener noreferrer">Ver alta de socio en Stellar Expert</a>
+          <a class="link" href="https://stellar.expert/explorer/testnet/tx/dd275f99f6d54726e2a265804504f1a83a88ef47b32e05636e40b99593cca938" target="_blank" rel="noopener noreferrer">Ver compra en Stellar Expert</a>
+        </div>
+        <p class="preview-note">Son dos recibos de ejemplo ya confirmados, no transacciones tuyas. No hubo cobro ni se usó dinero real.</p>
       </section>
       <section id="local-mode" aria-label="Simulación sin wallet">
         <p id="benefit-state" class="tag">Por validar</p>

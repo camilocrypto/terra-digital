@@ -23,7 +23,8 @@ async function fingerprint(r,crypto=globalThis.crypto){
 }
 export function start(d=document){
  const id=k=>d.getElementById(k), say=txt=>{id('feedback').textContent=txt;};
- let active='cata',sequence=0,map=null;
+ const purchaseLink=new URLSearchParams(window.location.search).get('actividad')==='compra';
+ let active=purchaseLink?'compra':'cata',sequence=0,map=null;
  const cases=Object.fromEntries(Object.keys(scenarios).map(k=>[k,{state:states.ready,issued:null,redeemed:null,rows:[]}]));
  const all=[...d.querySelectorAll('[data-case]')];
  const create=(tag,value,klass)=>{const el=d.createElement(tag);if(value!==undefined)el.textContent=value;if(klass)el.className=klass;return el;};
@@ -82,6 +83,7 @@ export function start(d=document){
   id('benefit-state').textContent=ready?'Por validar':issued?'Beneficio desbloqueado':'Beneficio canjeado';
   id('benefit-copy').textContent=ready?'Disponible después de simular la validación.':issued?'Disponible para un solo canje.':'Ya se usó y no se puede volver a canjear.';
   id('validate').hidden=!ready;id('redeem').hidden=!issued;id('retry').hidden=!used;id('reset').hidden=ready;
+  id('ejemplo-compra').hidden=active!=='compra';
   showRows(c);map?.select(active);testnet.select(active);
  };
  for(const b of all)b.addEventListener('click',()=>{
@@ -105,6 +107,11 @@ export function start(d=document){
   });
  }
  view();
+ if(purchaseLink){
+   setDemoOpen(true,null,false);
+   if(window.location.hash==='#ejemplo-compra')requestAnimationFrame(()=>id('ejemplo-compra').scrollIntoView({block:'start'}));
+   if(!/^#(?:demo(?:-title)?|transacciones|(?:tx-demo|intento-demo)-\d+)$/i.test(window.location.hash))preview.run(active);
+ }
  if(!navigator.connection?.saveData)import('./vine.mjs?v=editorial14').then(({mount})=>{
    map=mount(id('world-viewport'),id('world-canvas'),all.filter(x=>x.hasAttribute('data-pin')),(enabled)=>{
      id('vine-world').dataset.render=enabled?'webgl':'map';id('rotate').hidden=!enabled;id('map-mode').textContent=enabled?'Viñedo 3D':'Mapa interactivo';

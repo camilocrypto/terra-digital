@@ -1,0 +1,23 @@
+{
+  "network": "Stellar Testnet",
+  "scenario": "Compra de vino (ficticia)",
+  "account": "GAYTJVQVB6T3ASWD4MN5ZGFYBV4TBDB5WFMXLW3NOHADQHCPPB2EQL5F",
+  "run": 314412911,
+  "activityId": 1,
+  "membershipContract": "CBA2WESRCZCKEDEHLX2MF4HXR25UV4ANOMIH5UXREJ3PSKTJUEYTQ5X2",
+  "activityContract": "CAJWEUCAOA7QCLEMZS7JHR5GQSZJ6AAESU5HV7K4E73RWHD2KP5QFKMD",
+  "enrollment": {
+    "hash": "d113c5e61ec87974b0af836d826bd7bd2339e02a4947956ba8e6b0a6a7aeb5b7",
+    "ledger": 6099278,
+    "status": "SUCCESS"
+  },
+  "membershipId": 4,
+  "purchase": {
+    "hash": "dd275f99f6d54726e2a265804504f1a83a88ef47b32e05636e40b99593cca938",
+    "ledger": 6099281,
+    "status": "SUCCESS"
+  },
+  "purchaseState": 1,
+  "duplicateRecordRejectedInSimulation": true,
+  "checkedAt": "2026-12-06T01:20:55.068Z"
+}
