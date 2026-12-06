@@ -1,0 +1,38 @@
+.header nav { display: flex; align-items: center; gap: clamp(.65rem, 3vw, 2rem); font-size: .88rem; font-weight: 540; }
+.header nav a,.footer a { display: inline-flex; align-items: center; min-height: 44px; }
+.header nav a:hover,.footer a:hover { text-decoration: underline; }
+.nav-cta { padding-inline: .8rem; border: 1px solid #c9a4a9; border-radius: .45rem; color: #661e36; background: #f9edeb; white-space: nowrap; }
+.hero { display: grid; grid-template-columns: minmax(0,.84fr) minmax(0,1.16fr); align-items: center; gap: clamp(1.65rem,5vw,5rem); padding-block: clamp(2.8rem,6.7vw,6rem) clamp(2.5rem,6vw,5.2rem); }
+.pitch { min-width: 0; }
+h1 { max-width: 14ch; color: #3b2929; font-size: clamp(2.9rem,5.15vw,5.05rem); letter-spacing: -.043em; text-wrap: balance; }
+h2 { font-size: clamp(2.1rem,4vw,3.6rem); letter-spacing: -.03em; text-wrap: balance; }
+h3 { font-size: clamp(1.55rem,2.5vw,2rem); }
+.lede { max-width: 37ch; margin: 1.12rem 0 1.35rem; color: var(--muted); font-size: clamp(1.04rem,1.6vw,1.24rem); }
+.actions { display: flex; flex-wrap: wrap; gap: .7rem; }
+.note { margin: .72rem 0 0; color: var(--muted); font-size: .91rem; }
+.hero-photo { min-width: 0; margin: 0; border-radius: .45rem; overflow: hidden; background: #e2ccae; }
+.hero-photo img { display: block; width: 100%; height: auto; aspect-ratio: 1.18; object-fit: cover; object-position: 62% 48%; }
+.band { padding-block: clamp(2.5rem,5.8vw,5rem); border-top: 1px solid var(--border); }
+.section-title { max-width: 49rem; margin-bottom: 1.55rem; }
+.audiences,.status-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1rem; }
+.audiences h3,.status-card h3 { margin: .9rem 0 .55rem; }
+.audiences p,.flow p,.status-card p { max-width: 50ch; margin: .55rem 0 0; color: var(--muted); }
+.flow { display: grid; grid-template-columns: repeat(3,1fr); gap: clamp(1.1rem,4vw,2.8rem); margin: 0; padding: 0; list-style: none; }
+.flow li { padding-top: 1rem; border-top: 2px solid #b6848b; }
+.flow li>span { display: block; margin-bottom: .5rem; color: var(--wine); font-variant-numeric: tabular-nums; }
+.status-card .button { margin-top: 1rem; }
+.status-card .note { margin-top: .9rem; }
+@media (max-width: 760px) {
+  .hero { grid-template-columns: 1fr; gap: 1.45rem; padding-top: 2.1rem; }
+  .hero-photo img { aspect-ratio: 16/10; object-position: 60% 46%; }
+  .lede { margin-top: .85rem; }
+  .audiences,.status-grid,.flow { grid-template-columns: 1fr; }
+}
+@media (max-width: 460px) {
+  h1 { font-size: clamp(2.46rem,10.7vw,3.5rem); }
+  .header nav { gap: .65rem; font-size: .83rem; }
+  .header nav .nav-extra,.footer>span { display: none; }
+  .nav-cta { padding-inline: .48rem; }
+  .actions>* { flex: 1 1 9.5rem; }
+  .hero-photo img { aspect-ratio: 4/3; }
+}

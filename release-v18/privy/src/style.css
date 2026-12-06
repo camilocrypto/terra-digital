@@ -1,0 +1,10 @@
+.wrap{max-width:62rem}
+.intro{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);align-items:center;gap:clamp(1rem,4vw,3rem);padding-block:clamp(1.75rem,6vw,3.5rem)}
+.intro h1{font-size:clamp(2.6rem,6.7vw,4.6rem);letter-spacing:-.055em;line-height:.98}.intro p:not(.eyebrow){max-width:42ch;color:var(--muted)}.intro img{width:100%;height:auto;aspect-ratio:1.42;object-fit:cover;border-radius:var(--radius)}
+.setup{margin-bottom:clamp(1rem,4vw,2.2rem)}.setup h2{font-size:clamp(1.7rem,4vw,2.65rem)}.setup p{margin:.55rem 0;color:var(--muted)}.setup .eyebrow{color:var(--wine)}
+.setup-checklist{margin:.9rem 0 1rem;padding-left:1.25rem}.setup-checklist li{margin-block:.45rem}.setup-checklist a,.text-link,.receipt a{color:var(--wine);text-decoration:underline;text-underline-offset:.2em}.setup-checklist code,.address{overflow-wrap:anywhere;font-size:.91rem}
+form{display:grid;max-width:31rem;gap:.55rem}label{font-size:.94rem;font-weight:730;display:block}input{width:100%;min-height:46px;padding:.5rem .65rem;margin:0;border:1px solid #b6a797;border-radius:var(--radius-sm);background:white;color:var(--ink);font:inherit}input:focus-visible,summary:focus-visible{outline:2px solid var(--wine);outline-offset:2px}form details summary{min-height:44px;padding:.52rem 0;cursor:pointer;font-weight:650;color:var(--brand)}
+.status{font-weight:670}.status:empty{display:none}.text-link{min-height:44px;padding:.45rem 0;border:0;background:transparent;text-align:left;font-weight:690}.actions{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-top:.75rem}
+.wallet{padding:.75rem;border:1px solid var(--line);border-radius:.6rem;background:var(--bg)}.receipt{padding:.65rem .8rem;border:1px solid var(--olive-line);border-radius:.6rem;background:var(--olive-surface);margin-top:.65rem}.receipt a{display:inline-flex;align-items:center;min-height:44px}
+.footer{flex-wrap:wrap}.footer>a{color:var(--wine);text-decoration:underline}
+@media(max-width:620px){.intro{grid-template-columns:minmax(0,1fr);gap:.75rem}.intro img{max-height:12rem;aspect-ratio:2.15}.actions .button{width:100%}.setup{padding:1rem}}

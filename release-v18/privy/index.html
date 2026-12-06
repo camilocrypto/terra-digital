@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#fbf5eb">
+<title>Terrua Sandbox · Privy</title><link rel="icon" href="/marca.svg"><link rel="stylesheet" href="/terrua-ui.css"><link rel="stylesheet" href="/src/style.css">
+</head>
+<body>
+<header class="header wrap"><a class="brand" href="../"><img src="/marca.svg" width="29" height="29" alt="">Terrua</a><span class="tag">Sandbox privado · Solo Testnet</span></header>
+<main class="wrap">
+<section class="intro">
+  <div><p class="eyebrow">Prueba de conexión</p><h1>Firma una visita<br><em>sin instalar wallet.</em></h1><p>Prueba Terrua con una wallet Stellar creada por Privy. El registro y el canje son de ejemplo y solo usan la red de pruebas.</p></div>
+  <img src="/terrua-vinedo.webp" width="640" height="427" alt="Racimo de uvas en el viñedo">
+</section>
+<section class="panel setup" id="setup" aria-labelledby="setup-title">
+  <p class="eyebrow">Paso 1 · Configuración</p><h2 id="setup-title">Conecta tu app de Privy</h2>
+  <p>Crea una app de desarrollo llamada <strong>Terrua Sandbox</strong>, habilita el login por correo y usa el App ID público. Este sandbox no necesita tu App Secret.</p>
+  <ol class="setup-checklist">
+    <li>En el <a href="https://dashboard.privy.io/" target="_blank" rel="noopener noreferrer">panel de Privy</a>, abre <strong>Configuration → App settings → Basics</strong> y copia el App ID.</li>
+    <li>En <strong>Domains</strong>, si restringes los orígenes, autoriza este origen exacto: <code id="sandbox-origin"></code></li>
+    <li>Para usar el correo de prueba: <strong>User management → Authentication → Advanced → Enable test accounts</strong>. Ingresa el código solo en el modal de Privy.</li>
+  </ol>
+  <form id="config" autocomplete="off">
+    <label for="app-id">App ID público</label>
+    <input id="app-id" name="appId" placeholder="Pega el App ID de desarrollo" required minlength="12" maxlength="80" autocapitalize="off" spellcheck="false">
+    <details><summary>¿Tu app tiene un Client ID separado?</summary><label for="client-id">Client ID público (opcional)</label><input id="client-id" name="clientId" maxlength="80" autocapitalize="off" spellcheck="false"></details>
+    <button class="button button--primary" type="submit">Cargar Privy</button>
+  </form>
+  <p id="setup-status" class="status" role="status"></p>
+</section>
+<section class="panel setup" id="workspace" hidden aria-label="Wallet y firma con Privy"><div id="privy-root"></div><button id="clear-config" class="text-link" type="button">Cambiar App ID</button></section>
+</main>
+<footer class="wrap footer"><a href="../simulacion/">Volver a la demo pública</a><span>Sin pagos, sin Mainnet y sin datos reales de visitas.</span></footer>
+<script type="module" src="/src/setup.mjs"></script>
+</body>
+</html>

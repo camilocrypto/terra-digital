@@ -1,0 +1,7 @@
+{
+  "framework": null,
+  "installCommand": "npm ci --prefix release-v18/privy",
+  "buildCommand": "node scripts/build-v18.mjs",
+  "outputDirectory": "site-dist",
+  "trailingSlash": true
+}

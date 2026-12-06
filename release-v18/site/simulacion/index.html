@@ -1,0 +1,95 @@
+<!doctype html><html lang="es"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fbf5eb"><title>Terrua · Simulación Stellar</title>
+<meta name="description" content="Demo interactiva: valida una cata, desbloquea una experiencia en el viñedo y comprueba que solo se canjea una vez.">
+<link rel="icon" href="../marca.svg"><link rel="stylesheet" href="../terrua-ui.css?v=editorial14"><link rel="stylesheet" href="sim.css?v=live18"><script type="module" src="sim.mjs?v=live18"></script></head>
+<body><a class="skip" href="#contenido">Ir al contenido</a><header class="wrap header sim-header"><a class="brand" href="../"><img src="../marca.svg" width="29" height="29" alt="">Terrua</a><span class="tag mode"><strong>Modo demo</strong><span>Local o Stellar Testnet</span></span></header>
+<main id="contenido">
+<section class="wrap experience" aria-labelledby="title">
+<header class="story">
+  <h1 id="title">Explora el viñedo</h1>
+  <p class="lead">Elige una estación para probar el contrato en Stellar Testnet.</p>
+</header>
+<section class="panel vine-world" id="vine-world" aria-label="Viñedo interactivo">
+  <div class="world-header"><span id="map-mode">Mapa interactivo</span><button type="button" class="button button--secondary compact" id="rotate" hidden>Girar vista</button></div>
+  <div class="world-body">
+  <div class="world-viewport" id="world-viewport"><img class="terrain-fallback" src="mapa-vina.svg?v=editorial14" width="650" height="430" alt="">
+  <div id="world-canvas" aria-hidden="true"></div>
+  <button class="world-pin" type="button" data-case="compra" data-pin style="--x:25%;--y:68%" aria-pressed="false">Tienda</button>
+  <button class="world-pin" type="button" data-case="cata" data-pin style="--x:72%;--y:58%" aria-pressed="true">Cata</button>
+  <button class="world-pin" type="button" data-case="visita" data-pin style="--x:22%;--y:34%" aria-pressed="false">Mirador</button>
+  <button class="world-pin" type="button" data-case="evento" data-pin style="--x:69%;--y:30%" aria-pressed="false">Vendimia</button>
+  <button class="world-pin" type="button" data-case="referido" data-pin style="--x:52%;--y:81%" aria-pressed="false">Recepción</button>
+  </div>
+  <aside class="simulation-menu" id="simulation-menu" tabindex="-1" aria-labelledby="simulation-menu-title">
+    <h2 id="simulation-menu-title">Simulaciones</h2>
+    <p class="menu-intro">Al elegir una actividad, ejecutamos una simulación del contrato.</p>
+    <div class="simulation-options" role="group" aria-label="Actividades disponibles">
+      <button class="button menu-case" type="button" data-case="compra" data-open-demo aria-controls="demo" aria-pressed="false"><span>Compra</span><small aria-hidden="true">Tienda del viñedo</small></button>
+      <button class="button menu-case" type="button" data-case="cata" data-open-demo aria-controls="demo" aria-pressed="true"><span>Cata</span><small aria-hidden="true">Sala de degustación</small></button>
+      <button class="button menu-case" type="button" data-case="visita" data-open-demo aria-controls="demo" aria-pressed="false"><span>Visita</span><small aria-hidden="true">Mirador del viñedo</small></button>
+      <button class="button menu-case" type="button" data-case="evento" data-open-demo aria-controls="demo" aria-pressed="false"><span>Vendimia</span><small aria-hidden="true">Evento de temporada</small></button>
+      <button class="button menu-case" type="button" data-case="referido" data-open-demo aria-controls="demo" aria-pressed="false"><span>Referido</span><small aria-hidden="true">Invita a alguien</small></button>
+    </div>
+    <section class="demo-inline" id="demo" aria-labelledby="case-title" hidden>
+      <header class="demo-inline-head">
+        <div><p class="eyebrow">Actividad seleccionada</p><h3 id="case-title" tabindex="-1">Cata de vino</h3></div>
+        <button type="button" id="close-demo" class="link">Cerrar</button>
+      </header>
+      <p id="host-copy">El anfitrión confirma que el socio llegó a la cata.</p>
+      <section class="contract-preview" id="contract-preview" aria-labelledby="contract-preview-title">
+        <h4 id="contract-preview-title">Resultado del contrato</h4>
+        <p class="preview-network">Stellar Testnet · Simulación en vivo</p>
+        <p class="inline-status" id="preview-status" role="status"></p>
+        <dl class="preview-fields" id="preview-fields" hidden>
+          <div><dt>Función</dt><dd><code id="preview-function"></code></dd></div>
+          <div><dt>Resultado</dt><dd id="preview-value"></dd></div>
+          <div><dt>Bloque (ledger)</dt><dd id="preview-ledger"></dd></div>
+        </dl>
+        <p class="preview-note">No pide firma, no guarda cambios y no genera un hash de transacción.</p>
+        <div class="expert-links">
+          <a id="preview-contract" class="link" target="_blank" rel="noopener noreferrer">Ver contrato en Stellar Expert</a>
+          <button type="button" id="preview-retry" class="link" hidden>Volver a simular</button>
+        </div>
+      </section>
+      <section id="local-mode" aria-label="Simulación sin wallet">
+        <p id="benefit-state" class="tag">Por validar</p>
+        <p class="inline-benefit"><strong id="benefit-title">Cata de barrica</strong><span id="benefit-copy">Se desbloquea después de validar.</span></p>
+        <div class="inline-actions">
+          <button id="validate" class="button button--primary compact" type="button">Simular validación</button>
+          <button id="redeem" class="button button--primary compact" type="button" hidden>Simular canje</button>
+          <button id="retry" class="link" type="button" hidden>Probar un segundo canje</button>
+          <button id="reset" class="link" type="button" hidden>Reiniciar</button>
+        </div>
+        <p class="inline-status" id="feedback" role="status"></p>
+        <details id="transacciones" class="inline-receipts" hidden><summary>Recibos de la demo local</summary>
+          <p>Estos recibos no se enviaron a Stellar.</p><div id="tx-list"></div>
+        </details>
+      </section>
+      <p><a class="button button--primary compact" href="../privy/">Probar una visita con Privy en Testnet</a></p>
+      <details id="testnet-example" class="inline-receipts">
+        <summary>Transacciones confirmadas de ejemplo</summary>
+        <p>Registros anteriores del contrato de Terrua para esta actividad. No corresponden a la simulación recién ejecutada.</p>
+        <div class="expert-links">
+          <a id="example-record" class="link" target="_blank" rel="noopener noreferrer">Ver validación</a>
+          <a id="example-redeem" class="link" target="_blank" rel="noopener noreferrer">Ver canje</a>
+          <a id="example-contract" class="link" target="_blank" rel="noopener noreferrer">Ver contrato</a>
+        </div>
+      </details>
+    </section>
+  </aside>
+  </div>
+</section>
+<noscript><p>Activa JavaScript para elegir una estación y probar la simulación.</p></noscript>
+</section>
+<section class="wrap simulation-end" aria-labelledby="simulation-end-title">
+  <div class="panel simulation-end-card">
+    <div>
+      <h2 id="simulation-end-title">Sigue explorando el viñedo</h2>
+      <p>Cada actividad desbloquea un beneficio distinto.</p>
+    </div>
+    <a class="button button--primary" href="#simulation-menu">Elegir otra actividad</a>
+  </div>
+</section>
+</main><footer class="wrap footer sim-footer"><a class="brand" href="../"><img src="../marca.svg" width="23" height="23" alt="">Terrua</a><span>Prototipo interactivo · Datos de ejemplo</span></footer>
+</body></html>
