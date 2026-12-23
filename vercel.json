@@ -1,0 +1,4 @@
+{
+  "buildCommand": "npm run build && cp -R release-v19/. dist/",
+  "outputDirectory": "dist"
+}
