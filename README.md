@@ -1,5 +1,22 @@
 # Terruá | Membresía en Stellar Testnet
 
+## Terruá Club · v19 · Stellar Instawards
+
+[Demo v19](release-v19/) · [Resultados del piloto](release-v19/resumen.json) · [Contrato en Stellar Testnet](https://stellar.expert/explorer/testnet/contract/CAJWEUCAOA7QCLEMZS7JHR5GQSZJ6AAESU5HV7K4E73RWHD2KP5QFKMD)
+
+El piloto del 23 de diciembre de 2026 registró cinco participaciones y dos canjes en Stellar Testnet con cuentas ficticias. Los intentos de duplicación se rechazaron en simulación. Esta copia pública incluye los resultados agregados. La demo privada conserva los comprobantes por participante.
+
+| Propuesta para revisión | PDF | Editable |
+|---|---|---|
+| Español | [Abrir PDF](release-v19/Terrua_SOW_Instawards_ES.pdf) | [Word](release-v19/Terrua_SOW_Instawards_ES.docx) |
+| English | [View PDF](release-v19/Terrua_SOW_Instawards_EN.pdf) | [Word](release-v19/Terrua_SOW_Instawards_EN.docx) |
+
+El SOW propone integrar la membresía, el QR autorizado y el canje único en 30 días por US$4.990. La demo guarda las nuevas entradas y fotos en el navegador. Los QR de ejemplo no emiten transacciones.
+
+Para revisar la v19 desde la raíz del repositorio, ejecuta `python3 -m http.server 8019 --bind 127.0.0.1 --directory release-v19` y abre [la propuesta](http://127.0.0.1:8019/#sow) o [el registro](http://127.0.0.1:8019/#eventos). La versión anterior y sus instrucciones se conservan a continuación.
+
+---
+
 Código editable de la portada editorial y de la simulación pública de Terrua. Esta copia corresponde al comportamiento visible el 5 de diciembre de 2026. No contiene credenciales, datos de clientes, documentos internos, material audiovisual oculto o privado ni configuración de despliegue del sitio original.
 
 ## Cómo abrirlo

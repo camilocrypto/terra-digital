@@ -1,0 +1,33 @@
+{
+  "network": "Stellar Testnet",
+  "date": "2026-12-23",
+  "fictionalParticipants": 5,
+  "activities": [
+    {
+      "activity": "Compra",
+      "registered": 1,
+      "redeemed": 0
+    },
+    {
+      "activity": "Cata",
+      "registered": 1,
+      "redeemed": 1
+    },
+    {
+      "activity": "Visita",
+      "registered": 1,
+      "redeemed": 0
+    },
+    {
+      "activity": "Vendimia",
+      "registered": 1,
+      "redeemed": 1
+    },
+    {
+      "activity": "Referido",
+      "registered": 1,
+      "redeemed": 0
+    }
+  ],
+  "simulatedDuplicatesRejected": 2
+}
