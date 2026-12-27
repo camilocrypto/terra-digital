@@ -4,7 +4,9 @@
 
 [Demo v19](release-v19/) · [Resultados del piloto](release-v19/resumen.json) · [Contrato en Stellar Testnet](https://stellar.expert/explorer/testnet/contract/CAJWEUCAOA7QCLEMZS7JHR5GQSZJ6AAESU5HV7K4E73RWHD2KP5QFKMD)
 
-El piloto del 23 de diciembre de 2026 registró cinco participaciones y dos canjes en Stellar Testnet con cuentas ficticias. Los intentos de duplicación se rechazaron en simulación. Esta copia pública incluye los resultados agregados. La demo privada conserva los comprobantes por participante.
+[Nueva tanda del 27 de diciembre de 2026](testnet/2026-12-27/) · 5 participaciones confirmadas y 5 duplicados rechazados en simulación. Las dos tandas suman 10 participaciones y 2 canjes.
+
+El piloto del 23 de diciembre de 2026 registró cinco participaciones y dos canjes en Stellar Testnet con cuentas ficticias. Los intentos de duplicación se rechazaron en simulación. Para el 23 de diciembre se publican solo resultados agregados.
 
 | Propuesta para revisión | PDF | Editable |
 |---|---|---|
